@@ -1,0 +1,47 @@
+@baseUrl = http://localhost:3000
+@taskId = 6b1cfd73d9c94ad6d78aaaf5
+
+### API root
+GET {{baseUrl}}
+
+### CREATE - valid task (201)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Prepare REST API assignment",
+  "description": "Implement and test the five task endpoints",
+  "isCompleted": false,
+  "dueDate": "2026-12-20T12:00:00.000Z"
+}
+
+### CREATE - invalid task (400)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "Missing title"
+}
+
+### READ ALL (200)
+GET {{baseUrl}}/api/tasks
+
+### READ ALL - completed filter (200)
+GET {{baseUrl}}/api/tasks?completed=true
+
+### READ ONE (200 or 404)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### UPDATE - full replacement (200, 400 or 404)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Finish and submit REST API assignment",
+  "description": "Updated task details",
+  "isCompleted": true,
+  "dueDate": null
+}
+
+### DELETE (200 or 404)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
